@@ -53,17 +53,17 @@ def point_distance(first, second):
 
 
 if __name__ == "__main__":
-    print("Таблица 2 × 3:", make_table(2, 3))
+    print(make_table(2, 3))
 
     matrix = [[1, 2, 3], [4, 5, 6]]
-    print("Последние два столбца:", rectangle(matrix, 0, 2, 1, 3))
-    print("Замена первого столбца:", replace_rectangle(matrix, 0, 2, 0, 1, 2.5))
+    print(rectangle(matrix, 0, 2, 1, 3))
+    print(replace_rectangle(matrix, 0, 2, 0, 1, 2.5))
 
-    print("Матрица на вектор:", matrix_vector_product([[1, 2], [3, 4]], [5, 6]))
-    print("Произведение матриц:", matrix_multiply([[2, 3]], [[1, 4], [2, 5]]))
-    print("Транспонированная матрица:", transpose_matrix([[7, 8, 9], [1, 2, 3]]))
+    print(matrix_vector_product([[1, 2], [3, 4]], [5, 6]))
+    print(matrix_multiply([[2, 3]], [[1, 4], [2, 5]]))
+    print(transpose_matrix([[7, 8, 9], [1, 2, 3]]))
 
     # x + y = 5, x - y = 1
-    print("Решение системы [x, y]:", solve_system([[1, 1], [1, -1]], [5, 1]))
-    print("Средние по каналам:", tensor_channel_mean([[[3, 6, 9], [10, 20, 30]]]))
-    print("Расстояние между точками:", point_distance([1, 2], [4, 6]))
+    print(solve_system([[1, 1], [1, -1]], [5, 1]))
+    print(tensor_channel_mean([[[3, 6, 9], [10, 20, 30]]]))
+    print(point_distance([1, 2], [4, 6]))
