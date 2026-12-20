@@ -1,4 +1,4 @@
-from load_data import ROOT, load_data
+from load_data import load_data
 
 
 def mean(numbers):
@@ -21,14 +21,17 @@ def by_group(rows, key):
 
 def main():
     rows = load_data()
+    mpg = []
+    fuel = []
     for row in rows:
         # Перевод из миль на галлон США в литры на 100 км
         row["fuel"] = 235.21458 / row["mpg"]
+        mpg.append(row["mpg"])
+        fuel.append(row["fuel"])
 
     regions = by_group(rows, "region")
+    years = by_group(rows, "year")
     leader = max(regions, key=regions.get)
-    mpg = [row["mpg"] for row in rows]
-    fuel = [row["fuel"] for row in rows]
 
     lines = [
         f"Строк без заголовка — {len(rows)}",
@@ -39,6 +42,10 @@ def main():
     lines.append("Расход по регионам, л/100 км")
     for region, value in regions.items():
         lines.append(f"{region} — {value:.2f}")
+
+    lines.append("Расход по модельным годам, л/100 км")
+    for year, value in years.items():
+        lines.append(f"{year} — {value:.2f}")
 
     text = "\n".join(lines)
     print(text)
