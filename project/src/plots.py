@@ -17,3 +17,8 @@ def draw(years, regions, mpg, weights):
     fig, ax = plt.subplots()
     ax.plot(years.keys(), years.values(), marker="o")
     save(fig, ax, "years.png", "Расход топлива по годам", "Модельный год", unit)
+
+    fig, ax = plt.subplots()
+    ax.bar(regions.keys(), regions.values())
+    ax.set_ylim(bottom=0)
+    save(fig, ax, "regions.png", "Расход топлива по регионам", "Регион", unit)
