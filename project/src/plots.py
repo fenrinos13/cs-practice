@@ -22,3 +22,13 @@ def draw(years, regions, mpg, weights):
     ax.bar(regions.keys(), regions.values())
     ax.set_ylim(bottom=0)
     save(fig, ax, "regions.png", "Расход топлива по регионам", "Регион", unit)
+
+    fig, ax = plt.subplots()
+    ax.hist(mpg, bins=14, edgecolor="white")
+    save(fig, ax, "hist.png", "Распределение пробега на галлон",
+         "Миль на галлон США", "Число записей")
+
+    fig, ax = plt.subplots()
+    ax.scatter(weights, mpg, alpha=0.5)
+    save(fig, ax, "scatter.png", "Масса автомобиля и пробег на галлон",
+         "Масса, фунты", "Миль на галлон США")
