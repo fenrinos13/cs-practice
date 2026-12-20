@@ -32,12 +32,14 @@ def main():
     regions = by_group(rows, "region")
     years = by_group(rows, "year")
     leader = max(regions, key=regions.get)
+    diff = regions["США"] - regions["Япония"]
 
     lines = [
         f"Строк без заголовка — {len(rows)}",
         f"Средний пробег на галлон — {mean(mpg):.2f} миль",
         f"Средний расход — {mean(fuel):.2f} л/100 км",
         f"Наибольший средний расход — {leader}",
+        f"Разница между США и Японией — {diff:.2f} л/100 км"
     ]
     lines.append("Расход по регионам, л/100 км")
     for region, value in regions.items():
