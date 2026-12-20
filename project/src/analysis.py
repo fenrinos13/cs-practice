@@ -1,5 +1,5 @@
 import numpy as np
-from load_data import load_data
+from load_data import project_path, load_data
 
 
 def mean(numbers):
@@ -71,6 +71,10 @@ def main():
     lines.extend(numpy_stats(rows, mpg))
     text = "\n".join(lines)
     print(text)
+    (project_path / "results").mkdir(exist_ok=True)
+    with open(project_path / "results/answers.txt", "w", encoding="utf-8") as file:
+        print(text, file=file)
+
 
 
 if __name__ == "__main__":
