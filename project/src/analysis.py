@@ -23,12 +23,18 @@ def by_group(rows, key):
 def numpy_stats(rows, mpg):
     values = np.array(mpg)
     above_average = values[values > values.mean()]
+    pairs = []
+    for row in rows:
+        pairs.append([row["weight"], row["mpg"]])
+    table = np.array(pairs)
 
     return [
         "NumPy (мили на галлон)",
         f"Форма массива — {values.shape}",
         f"Среднее — {values.mean():.2f}, максимум — {values.max()}",
         f"Выше среднего — {len(above_average)}",
+        f"Форма таблицы (масса в фунтах, MPG) — {table.shape}",
+        str(table[:3, :2])
     ]
 
 
