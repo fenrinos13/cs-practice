@@ -1,3 +1,4 @@
+import numpy as np
 from load_data import load_data
 
 
@@ -17,6 +18,18 @@ def by_group(rows, key):
     for name in sorted(groups):
         averages[name] = mean(groups[name])
     return averages
+
+
+def numpy_stats(rows, mpg):
+    values = np.array(mpg)
+    above_average = values[values > values.mean()]
+
+    return [
+        "NumPy (мили на галлон)",
+        f"Форма массива — {values.shape}",
+        f"Среднее — {values.mean():.2f}, максимум — {values.max()}",
+        f"Выше среднего — {len(above_average)}",
+    ]
 
 
 def main():
@@ -49,6 +62,7 @@ def main():
     for year, value in years.items():
         lines.append(f"{year} — {value:.2f}")
 
+    lines.extend(numpy_stats(rows, mpg))
     text = "\n".join(lines)
     print(text)
 
