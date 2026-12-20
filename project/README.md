@@ -15,7 +15,7 @@ python -m pip install -r requirements.txt
 python src/analysis.py
 ~~~
 
-Программа выводит [ответы](results/answers.txt) и обновляет четыре графика. [Пять выводов](report.md) и [настройка DataLens](dashboard/README.md) вынесены отдельно. Публичная ссылка пока отсутствует.
+Программа выводит [ответы](results/answers.txt) и обновляет четыре графика. [Пять выводов](report.md) и [настройка DataLens](dashboard/README.md) вынесены отдельно. [Открыть дашборд без входа](https://datalens.yandex/o7jyyhjhg6co6) · [Скриншот](dashboard/dashboard.png)
 
 ![Расход по годам](charts/years.png)
 ![Расход по регионам](charts/regions.png)
