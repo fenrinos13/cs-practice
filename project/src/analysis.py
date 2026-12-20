@@ -1,5 +1,6 @@
 import numpy as np
 from load_data import project_path, load_data
+from plots import draw
 
 
 def mean(numbers):
@@ -42,11 +43,13 @@ def main():
     rows = load_data()
     mpg = []
     fuel = []
+    weights = []
     for row in rows:
         # Перевод из миль на галлон США в литры на 100 км
         row["fuel"] = 235.21458 / row["mpg"]
         mpg.append(row["mpg"])
         fuel.append(row["fuel"])
+        weights.append(row["weight"])
 
     regions = by_group(rows, "region")
     years = by_group(rows, "year")
@@ -75,6 +78,7 @@ def main():
     with open(project_path / "results/answers.txt", "w", encoding="utf-8") as file:
         print(text, file=file)
 
+    draw(years, regions, mpg, weights)
 
 
 if __name__ == "__main__":
