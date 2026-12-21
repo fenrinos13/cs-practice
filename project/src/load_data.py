@@ -6,13 +6,14 @@ region_names = {"usa": "США", "europe": "Европа", "japan": "Япони�
 
 
 def load_data():
+    path = project_path / "data/source.csv"
     rows = []
-    with open(project_path / "data/source.csv", encoding="utf-8", newline="") as file:
-        for row in csv.DictReader(file):
-            rows.append({
-                "year": 1900 + int(row["model_year"]),
-                "region": region_names[row["origin"]],
-                "mpg": float(row["mpg"]),
-                "weight": int(row["weight"])
-            })
+    with open(path, encoding="utf-8", newline="") as file:
+        reader = csv.DictReader(file)
+        for row in reader:
+            row["year"] = 1900 + int(row["model_year"])
+            row["region"] = region_names[row["origin"]]
+            row["mpg"] = float(row["mpg"])
+            row["weight"] = int(row["weight"])
+            rows.append(row)
     return rows
